@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlinkMusic</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- import font-awesome-icons -->
+    <script src="https://kit.fontawesome.com/08f5a237f3.js" crossorigin="anonymous"></script>
+    <!-- import font-style -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Neucha&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quintessential&family=Raleway:ital,wght@0,100..900;1,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+
+    <!-- tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'selector',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Quintessential"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="music-page flex flex-col bg-pink-200 dark:bg-black dark:text-pink-200">
+        <div class="heading-section">
+            <div class="theme-wrapper text-end px-4 py-2">
+                <labe class="theme-swtich" for="checkbox">
+                    <input type="checkbox" id="checkbox" />
+                    <div class="slider"></div>
+                    </label>
+            </div>
+            <h1 class="text-center font-extrabold text-5xl">BlinkMusic</h1>
+
+        </div>
+        <div class="content-section flex items-center justify-center pt-8">
+            <div class="container flex justify-around items-start h-[100vh]">
+                <div
+                    class="song-list-container border border-black w-[30%] h-[60%] dark:border-pink-200 rounded-2xl flex flex-col">
+                    <div class="genre-section flex items-center justify-center p-3 gap-2 text-center">
+                        <label for="genre-filter" class="filter-label">Filter By genre :</label>
+                        <select id="genre-filter"
+                            class="filter-input bg-pink-200 text-black dark:bg-black dark:text-pink-200">
+                            <option value="all">All Genres</option>
+                            <option value="pop">Pop</option>
+                            <option value="rock">Rock</option>
+                            <option value="hiphop">Hip-Hop</option>
+                        </select>
+                    </div>
+                    <div class="text-center font-extrabold text-2xl">All Songs</div>
+                    <div class="song-list"></div>
+                </div>
+                <div class="song-player-container border border-black w-[30%] h-[60%] dark:border-pink-200 rounded-2xl">
+                </div>
+                <div class="playlist-container border  border-black w-[30%] h-[60%] dark:border-pink-200 rounded-2xl">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/song.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
