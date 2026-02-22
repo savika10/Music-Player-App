@@ -33,37 +33,83 @@
 </head>
 
 <body>
-    <div class="music-page flex flex-col bg-pink-200 dark:bg-black dark:text-pink-200">
+    <div class="music-page flex flex-col bg-pink-200 dark:bg-black dark:text-pink-200 min-h-screen">
         <div class="heading-section">
             <div class="theme-wrapper text-end px-4 py-2">
-                <labe class="theme-swtich" for="checkbox">
+                <label class="theme-switch" for="checkbox">
                     <input type="checkbox" id="checkbox" />
                     <div class="slider"></div>
-                    </label>
+                </label>
             </div>
             <h1 class="text-center font-extrabold text-5xl">BlinkMusic</h1>
 
         </div>
-        <div class="content-section flex items-center justify-center pt-8">
-            <div class="container flex justify-around items-start h-[100vh]">
+        <div class="content-section flex items-center justify-center pt-8 flex-grow">
+            <div class="container flex justify-around items-start h-full gap-4 pb-4">
+                <!-- Song List Section -->
                 <div
-                    class="song-list-container border border-black w-[30%] h-[60%] dark:border-pink-200 rounded-2xl flex flex-col">
-                    <div class="genre-section flex items-center justify-center p-3 gap-2 text-center">
+                    class="song-list-container border border-black w-[30%] h-[70vh] dark:border-pink-200 rounded-2xl flex flex-col p-4 overflow-hidden">
+                    <div class="genre-section flex items-center justify-center p-3 gap-2 text-center flex-wrap">
                         <label for="genre-filter" class="filter-label">Filter By genre :</label>
                         <select id="genre-filter"
-                            class="filter-input bg-pink-200 text-black dark:bg-black dark:text-pink-200">
+                            class="filter-input bg-pink-200 text-black dark:bg-black dark:text-pink-200 border dark:border-pink-200 border-black rounded p-1">
                             <option value="all">All Genres</option>
-                            <option value="pop">Pop</option>
+                            <option value="techno">Techno</option>
                             <option value="rock">Rock</option>
                             <option value="hiphop">Hip-Hop</option>
+                             <option value="ambient">Ambient</option>
                         </select>
                     </div>
-                    <div class="text-center font-extrabold text-2xl">All Songs</div>
-                    <div class="song-list"></div>
+                    <div class="search-section p-2 flex justify-center">
+                         <input type="text" id="song-search" placeholder="Search songs..." class="w-full p-2 rounded bg-white text-black dark:bg-gray-800 dark:text-white border border-gray-400">
+                    </div>
+                    <div class="text-center font-extrabold text-2xl mb-2">All Songs</div>
+                    <div class="song-list overflow-y-auto flex-grow space-y-2"></div>
                 </div>
-                <div class="song-player-container border border-black w-[30%] h-[60%] dark:border-pink-200 rounded-2xl">
+
+                <!-- Player Section -->
+                <div class="song-player-container border border-black w-[30%] h-[70vh] dark:border-pink-200 rounded-2xl flex flex-col items-center justify-around p-4">
+                    <div class="song-card w-full h-[60%] flex flex-col items-center justify-center">
+                        <img id="current-song-img" src="" alt="Album Art" class="w-48 h-48 object-cover rounded-full shadow-lg mb-4 hidden">
+                        <div id="default-img" class="w-48 h-48 bg-gray-300 dark:bg-gray-700 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-music text-4xl"></i>
+                        </div>
+                        <h2 id="current-song-name" class="text-2xl font-bold text-center">Select a song</h2>
+                        <h3 id="current-song-artist" class="text-xl text-center"></h3>
+                    </div>
+                    
+                    <audio id="audio-player"></audio>
+                    
+                    <div class="controls flex gap-4 text-3xl">
+                        <button id="prev-btn" class="hover:scale-110 transition-transform"><i class="fa-solid fa-backward-step"></i></button>
+                        <button id="play-btn" class="hover:scale-110 transition-transform"><i class="fa-solid fa-circle-play"></i></button>
+                        <button id="next-btn" class="hover:scale-110 transition-transform"><i class="fa-solid fa-forward-step"></i></button>
+                    </div>
+                    
+                    <div class="add-playlist-section mt-4 w-full flex flex-col items-center gap-2">
+                         <button id="add-to-playlist-btn" class="bg-black text-pink-200 dark:bg-pink-200 dark:text-black px-4 py-2 rounded hover:opacity-80 transition-opacity">Add to Playlist</button>
+                    </div>
                 </div>
-                <div class="playlist-container border  border-black w-[30%] h-[60%] dark:border-pink-200 rounded-2xl">
+
+                <!-- Playlist Section -->
+                <div class="playlist-container border border-black w-[30%] h-[70vh] dark:border-pink-200 rounded-2xl flex flex-col p-4 overflow-hidden">
+                    <div class="create-playlist-section flex flex-col gap-2 mb-4">
+                        <h2 class="text-center font-bold text-xl">Playlists</h2>
+                         <div class="flex gap-2">
+                            <input type="text" id="new-playlist-name" placeholder="New Playlist Name" class="flex-grow p-2 rounded bg-white text-black dark:bg-gray-800 dark:text-white border border-gray-400">
+                            <button id="create-playlist-btn" class="bg-black text-pink-200 dark:bg-pink-200 dark:text-black px-2 py-1 rounded"><i class="fa-solid fa-plus"></i></button>
+                         </div>
+                         <input type="text" id="playlist-search" placeholder="Search playlists..." class="w-full p-2 rounded bg-white text-black dark:bg-gray-800 dark:text-white border border-gray-400">
+                    </div>
+                    
+                    <div class="playlists-list overflow-y-auto flex-grow h-[30%] border-b border-gray-400 mb-2">
+                        <ul id="all-playlists" class="space-y-1"></ul>
+                    </div>
+                    
+                    <div class="current-playlist-songs flex-grow h-[40%] overflow-y-auto">
+                        <h3 id="current-playlist-title" class="text-center font-bold text-lg mb-2">Select a Playlist</h3>
+                        <ul id="playlist-songs" class="space-y-1"></ul>
+                    </div>
                 </div>
             </div>
         </div>
